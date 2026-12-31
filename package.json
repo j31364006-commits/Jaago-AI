@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@google/generative-ai": "latest",
+    "@supabase/supabase-js": "^2.121.0",
     "cors": "^2.8.6",
     "dotenv": "latest",
     "express": "^4.21.2"

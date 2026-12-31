@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaago AI</title>
+  <link rel="icon" href="assets/jaago-ai-logo.webp" type="image/webp">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="Jaago.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="icon-btn" type="button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="topbar-brand" href="#">
+        <img class="topbar-logo" src="assets/jaago-ai-logo.webp" alt="Jaago AI">
+        <span>Jaago</span>
+      </a>
+    </div>
+    <button class="login-button" type="button">Log in</button>
+  </header>
+
+  <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Close sidebar" hidden></button>
+
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Chat history and navigation">
+      <button id="newChat" class="new-chat" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        New chat
+      </button>
+
+      <label class="side-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="chatSearch" type="search" placeholder="Search chats..." autocomplete="off">
+      </label>
+
+      <div class="chat-section">
+        <span class="chat-section-label">Recent</span>
+        <div id="chatList" class="chat-list" role="list"></div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button id="themeToggle" class="side-item" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          Switch theme
+        </button>
+        <div class="sidebar-footer">
+          <div class="avatar">JM</div>
+          <div class="user-meta">
+            <strong>Jagan Mohan Reddy</strong>
+            <span>Free plan</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="welcome" class="welcome">
+        <h1>How can I help you <span class="accent">today?</span></h1>
+        <div class="chips">
+          <button type="button" class="chip" data-prompt="Remind me to drink water in 10 minutes.">Set a reminder</button>
+          <button type="button" class="chip" data-prompt="Show all my pending tasks.">My tasks</button>
+          <button type="button" class="chip" data-prompt="Write a simple JavaScript function that adds two numbers.">Write code</button>
+          <button type="button" class="chip" data-prompt="Explain what an API is in simple words.">Explain a topic</button>
+        </div>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <div class="composer-wrap">
+        <form id="form" class="composer">
+          <input id="input" type="text" autocomplete="off" aria-label="Message Jaago AI" placeholder="Message Jaago AI…" maxlength="4000">
+          <button id="voiceToggle" class="voice-toggle" type="button" aria-label="Voice input" aria-pressed="false" title="Voice input">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>
+          </button>
+          <button id="send" class="send" type="submit" aria-label="Send message">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </form>
+        <p class="note">Jaago AI can make mistakes. Check important information. Made by E Jagan Mohan Reddy</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="Jaago.js"></script>
+</body>
+</html>
