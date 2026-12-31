@@ -11,6 +11,8 @@
   --user-bubble: #232a42;
   --danger: #ef4444;
   --radius: 14px;
+  --scrollbar-thumb: #343a4b;
+  --scrollbar-thumb-hover: #515a70;
 }
 
 body.light-mode {
@@ -22,14 +24,32 @@ body.light-mode {
   --text: #0f172a;
   --muted: #64748b;
   --user-bubble: #e0e7ff;
+  --scrollbar-thumb: #cbd2df;
+  --scrollbar-thumb-hover: #a4afc2;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
 
 body {
   font-family: "Inter", system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
   display: flex;
@@ -280,6 +300,7 @@ body {
 .main {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -288,6 +309,9 @@ body {
 
 .welcome {
   flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -468,4 +492,50 @@ body.light-mode .msg.error { color: #dc2626; }
   }
   body.menu-open .sidebar { transform: translateX(0); }
   .msg { max-width: 92%; }
+}
+
+@media (max-width: 600px) {
+  .topbar { padding: 0 12px; }
+
+  .sidebar {
+    width: min(272px, calc(100vw - 48px));
+    top: 58px;
+  }
+
+  .welcome {
+    padding: 20px 14px;
+    gap: 20px;
+  }
+
+  .welcome h1 { font-size: clamp(1.65rem, 7vw, 2.2rem); }
+  .chips { gap: 8px; }
+  .chip { padding: 9px 12px; }
+
+  .messages {
+    padding: 18px 12px 10px;
+    gap: 12px;
+  }
+
+  .msg {
+    max-width: 96%;
+    padding: 11px 13px;
+    font-size: 0.9rem;
+  }
+
+  .composer-wrap {
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .composer {
+    gap: 4px;
+    padding-left: 12px;
+  }
+
+  .composer input { font-size: 16px; }
+  .voice-toggle, .send { width: 36px; height: 36px; }
+
+  .note {
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
 }
