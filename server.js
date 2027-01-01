@@ -17,8 +17,8 @@ if (!process.env.SUPABASE_URL || !process.env.SUPABASE_KEY) {
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
 
-const MODEL = "Gemini 4 Neon";
-const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+const MODEL = "gemini-3.5-flash-lite";
+const FALLBACK_MODEL = "gemini-2.5-flash-lite";
 const MAX_TOOL_STEPS = 6;
 let idCounter = 0;
 
